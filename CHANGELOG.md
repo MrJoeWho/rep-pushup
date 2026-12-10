@@ -17,3 +17,9 @@
 ## 0.2.2
 - Swipe links naar volgende tab, rechts naar vorige, zowel op de navigatiebalk als op het scherm.
 - Nieuwe cacheversie; overige functionaliteit en opslag ongewijzigd.
+
+## 0.3.0
+- 100-programma met maximale test, vier sets, adaptieve herhalingen en hertest.
+- Elf badges uit historische gegevens, records in samenvatting, optionele doelsuggesties.
+- Tempovergelijking bij vrije cameratraining, deelbare PNG, programma in back-up.
+- Zelfde opslag en teller; nieuwe service-worker cache. Geen native haptiek of pushmeldingen.
