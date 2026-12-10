@@ -1,4 +1,4 @@
-const CACHE='rep-lab-v021-1';
+const CACHE='rep-lab-v022-1';
 const CORE=['./','./index.html','./style.css','./app.mjs','./counter.mjs','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).then(async()=>{for(const key of await caches.keys()){if(!key.startsWith('rep-lab-')||key===CACHE)continue;const old=await caches.open(key);for(const r of await old.keys()){if(new URL(r.url).origin!==self.location.origin){const response=await old.match(r);if(response)await c.put(r,response);}}}})).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rep-lab-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

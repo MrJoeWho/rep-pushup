@@ -13,3 +13,7 @@
 - Kalibratie met 20 samples, robuuste spreidingscontrole en timeout. Instelbare dieptedrempel, kort detectieverlies opvangen, handmatige correctie.
 - Lagere aangevraagde camerafrequentie en adaptief detectie-interval. Geen TrueDepth-toegang.
 - Zelfde opslag en PWA-identiteit; nieuwe cacheversie.
+
+## 0.2.2
+- Swipe links naar volgende tab, rechts naar vorige, zowel op de navigatiebalk als op het scherm.
+- Nieuwe cacheversie; overige functionaliteit en opslag ongewijzigd.
