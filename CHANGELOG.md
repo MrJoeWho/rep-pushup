@@ -23,3 +23,13 @@
 - Elf badges uit historische gegevens, records in samenvatting, optionele doelsuggesties.
 - Tempovergelijking bij vrije cameratraining, deelbare PNG, programma in back-up.
 - Zelfde opslag en teller; nieuwe service-worker cache. Geen native haptiek of pushmeldingen.
+
+## 0.4.0
+- Uniforme lokale outline-SVG's voor navigatie, telmodi, streak en 16 unieke badges. Badgedetails met voorwaarden, voortgang en uit historie afgeleide datum; compacte uitklapbare badgegalerij.
+- Vijf nieuwe badges. Geen verzonnen oude dagdoelen of trainingstijden.
+- Persoonlijke naam/motivatiezin, systeemthema, zes accentpresets en eigen kleur, coachkaart, verminderde animatie, standaard trainingsinstellingen, compact cameravoorbeeld.
+- Camera-statuscontrole en instructies; optioneel hergebruik van een uitgeschakelde cameratrack voor maximaal 60 seconden, met zichtbare vrijgaveknop en vrijgave bij achtergrond. Standaard uit.
+- Activiteitsaslabels, correcte nulwaarden, volledige 365 dagen; geschiedenis per dag gegroepeerd.
+- Back-up v4 met voorkeuren en kalibratie, herstel in één opslagactie. Camera-retentie wordt na import niet automatisch ingeschakeld.
+- Counter, detectiemodel, opslagkey, manifest-ID en swipe-richting behouden. Cache vernieuwd, ui.mjs toegevoegd.
+- 21 unit tests geslaagd; DOM-smoketest en gesimuleerde camera-lifecycle geslaagd. Echte PWA/Safari-camera, batterij en offline update nog te testen.
