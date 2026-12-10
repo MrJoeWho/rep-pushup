@@ -1,10 +1,8 @@
-# Changelog
-
-## 0.1.0
-- Startscherm met dagelijkse voortgang en drie telmodi.
-- MediaPipe camera-integratie, expliciete twee-puntskalibratie, genormaliseerde fasecounter en aparte gedeeltelijke bewegingen.
-- Aanraakteller, testdemo, pauzeren, timer, feedback, workoutsamenvatting en lokale opslag.
-- Dark/light, grote drukvlakken, CSS-animaties en reduced-motion.
-- PWA-manifest en service worker voor app-shell en runtime caching.
-- Acht unit-tests en installatie/testhandleiding.
-- Onbewezen: daadwerkelijke iPhone-camerawerking, modelcache, spraak, framerate en browserintegratie.
+# 0.2.0
+- Floating glass navigation, safe-area spacing, staggered dashboard animation.
+- Weekly activity, calendar, streaks, statistics, editable history, manual entry.
+- Structured workouts, rest timer, saved calibration, separate voice and sound.
+- JSON backup/restore, recurring calendar reminder export.
+- Suspend inference and disable video track during pause/rest; active inference cadence unchanged.
+- Retain v0.1 localStorage key and migrate cached camera assets where available.
+- Known limitations: calendar reminder import requires user action; no native background notification scheduler; English feedback only; device testing pending.
