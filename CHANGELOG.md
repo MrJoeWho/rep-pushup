@@ -6,3 +6,10 @@
 - Suspend inference and disable video track during pause/rest; active inference cadence unchanged.
 - Retain v0.1 localStorage key and migrate cached camera assets where available.
 - Known limitations: calendar reminder import requires user action; no native background notification scheduler; English feedback only; device testing pending.
+
+## 0.2.1
+- Swipe rechts naar volgende tab, links naar vorige; bewegende selectie in glassnavigatie.
+- Zwevende workoutknop op Home en Training; kalender met dagtotalen; enkelvoud streak.
+- Kalibratie met 20 samples, robuuste spreidingscontrole en timeout. Instelbare dieptedrempel, kort detectieverlies opvangen, handmatige correctie.
+- Lagere aangevraagde camerafrequentie en adaptief detectie-interval. Geen TrueDepth-toegang.
+- Zelfde opslag en PWA-identiteit; nieuwe cacheversie.

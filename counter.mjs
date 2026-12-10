@@ -8,7 +8,7 @@ export class RepCounter {
   }
   resetPhase(){this.phase='waiting';this.filtered=null;this.start=0;this.peak=0;this.last=null;this.topFrames=0;this.lastTop=null;}
   sample(scale,t){
-    if(!Number.isFinite(scale)||scale<=0||!Number.isFinite(t)){this.resetPhase();return null;}
+    if(!Number.isFinite(scale)||scale<=0||!Number.isFinite(t)){this.missing(t);return null;}
     if(this.last!==null&&(t-this.last>350||t<=this.last))this.resetPhase();this.last=t;
     const raw=(scale-this.top)/(this.bottom-this.top);
     this.filtered=this.filtered===null?raw:this.filtered*.35+raw*.65;
@@ -21,6 +21,7 @@ export class RepCounter {
       this.halves++;return {type:'partial',duration,peak};}
     return null;
   }
+  missing(t){if(this.last!==null&&t-this.last>350)this.resetPhase();}
   get progress(){return Math.max(0,Math.min(1,this.filtered??0));}
 }
 export function faceScale(landmarks, width,height){

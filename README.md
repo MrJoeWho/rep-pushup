@@ -11,3 +11,6 @@ Camera: HTTPS required. Existing MediaPipe model and counting algorithm retained
 Tests: `node --test tests/counter.test.mjs`; `node --check app.mjs`; `node --check sw.js`. Test on iPhone: existing 10 reps retained; camera 10 reps; 2 sets of 5 with rest; pause/resume; manual add/edit/delete; calendar and streak; backup/restore; reminder import; airplane mode after camera model cached. English setting affects spoken feedback only.
 
 Downface attribution: LICENSE-DOWNFACE.txt. No backend. Data remains local.
+
+## Update 0.2.1
+Exporteer eerst een back-up in Instellingen. Overschrijf de bestanden in dezelfde GitHub Pages repository en op hetzelfde pad. Sluit de app en open opnieuw tot LAB / 0.2.1 zichtbaar is. Kies bij Training opnieuw kalibreren om de nieuwe meting te gebruiken. Swipe rechts voor volgende tab en links voor vorige; werkt niet tijdens workouts of in invoervelden. Bij een gemiste rep kun je + Gemiste push-up gebruiken. Normaal is standaard; Soepel kan ondiepe bewegingen eerder accepteren. Korte detectiegaten worden maximaal 350 ms overbrugd, alleen waargenomen diepte telt. Geen automatische aanpassing van opgeslagen diepte tijdens een workout. Test op iPhone noodzakelijk; batterijwinst niet gemeten. Dagelijkse reminders blijven via agenda-import.
