@@ -1,3 +1,9 @@
+# REP. V0.5
+
+**Begin bij [SETUP-NL.md](SETUP-NL.md)** voor de update en eenmalige Supabase-configuratie. V0.5 behoudt de lokale opslagkey, het manifest-ID en het telalgoritme. De cloud is standaard uit totdat je eigen openbare configuratie is ingevuld.
+
+## Historische release-instructies
+
 # REP. v0.2
 
 Update the existing GitHub Pages repository with all files in this folder, at the same paths as v0.1. Do not delete the installed app or browser data. The storage key `rep-lab-01` is unchanged. Keep the same URL/origin and PWA manifest ID. Close and reopen the installed app after deployment; verify LAB / 0.2 and your existing workout. If still on 0.1, open the URL online and reopen again. Do not clear website data.

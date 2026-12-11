@@ -1,3 +1,11 @@
+# V0.5 – Cloud & reminders
+- Optionele Supabase e-mailauthenticatie en offline-first snapshots met revisiecontrole.
+- Automatische synchronisatie bij lokale wijzigingen, reconnect en zichtbare app; expliciete conflictafhandeling en export van beide versies.
+- Dagelijkse Web Push per apparaat, tijdzone, testmelding, uitschakelen en status. Agenda-alternatief behouden.
+- SQL-migratie, Edge Function en cron-configuratie meegeleverd; geen backend gedeployed.
+- Geen wijziging in telalgoritme, opslagkey, PWA-ID, bestaande badges of navigatie.
+- 29 unit tests en 3 browserfixtures geslaagd; echte Supabase- en iPhone-pushvalidatie open.
+
 # 0.2.0
 - Floating glass navigation, safe-area spacing, staggered dashboard animation.
 - Weekly activity, calendar, streaks, statistics, editable history, manual entry.

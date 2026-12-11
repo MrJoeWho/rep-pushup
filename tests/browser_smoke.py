@@ -3,12 +3,12 @@ import re,json
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text();html=re.sub(r'<link[^>]*>','',html);html=re.sub(r'<script[^>]*>.*?</script>','',html);html=html.replace('</head>','<style>'+(root/'style.css').read_text()+'</style></head>')
-js='\n'.join(re.sub(r'^import .*?;\s*','',re.sub(r'\bexport (?=(?:const|function|class)\b)','',(root/f).read_text()),flags=re.M) for f in ['ui.mjs','progress.mjs','counter.mjs','app.mjs'])
+js='\n'.join(re.sub(r'^import .*?;\s*','',re.sub(r'\bexport (?=(?:const|function|class)\b)','',(root/f).read_text()),flags=re.M) for f in ['ui.mjs','progress.mjs','counter.mjs','cloud-config.mjs','cloud-core.mjs','cloud.mjs','app.mjs'])
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':430,'height':932},is_mobile=True,has_touch=True);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.set_content(html)
- page.evaluate('''()=>{const store=new Map();const today=new Date().toISOString().slice(0,10);store.set('rep-lab-01',JSON.stringify({workouts:[{day:today,at:new Date().toISOString(),reps:105,mode:'camera',sets:[30,25,25,25],ms:60000}],light:false}));Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}});}''')
+ page.evaluate('''()=>{const store=new Map();const today=new Date().toISOString().slice(0,10);store.set('rep-lab-01',JSON.stringify({workouts:[{day:today,at:new Date().toISOString(),reps:105,mode:'camera',sets:[30,25,25,25],ms:60000}],light:false}));Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}});}''')
  page.add_script_tag(content="(()=>{\n"+js+"\n})();");page.wait_for_timeout(600);print('errors',errors)
  assert page.locator('#today').inner_text()=='105'
  page.locator('#nav [data-nav=statistics]').click();page.wait_for_timeout(350);assert page.locator('#badges .badge').count()==4
