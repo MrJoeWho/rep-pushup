@@ -1,88 +1,60 @@
-# REP. V0.5 | Installatie en cloud activeren
+# REP. 1.0 | Installatie en praktijktest
 
-## 1. App bijwerken (kan meteen, zonder account)
-1. Exporteer in V0.4 een JSON-back-up en bewaar die buiten de app.
-2. Pak de ZIP uit. Upload de bestanden in de hoofdmap `rep-v0.5` naar dezelfde GitHub Pages repository en hetzelfde pad als V0.4. De nieuwe bestanden `cloud.mjs`, `cloud-core.mjs`, `cloud-config.mjs` en `sw.js` zijn verplicht. De mappen `backend/` en `tests/` zijn niet nodig op GitHub Pages. Upload nooit geheime configuratie.
-3. Wacht tot GitHub Pages klaar is. Sluit REP. en open opnieuw terwijl je online bent. Controleer LAB / 0.5 en de bestaande historie. Soms is een extra heropening nodig. Wis geen websitegegevens en verwijder de app niet.
-4. Zolang de cloudconfiguratie leeg is, werkt REP. zoals voorheen. De cloudkaart toont dat cloud nog niet geconfigureerd is. De agenda-reminder blijft beschikbaar.
+## 1. Back-up
+Open REP. op je iPhone en exporteer een lokale back-up via Instellingen. Controleer ook dat je huidige cloudgegevens nog correct zijn. Laat de app op je beginscherm staan; verwijder geen browsergegevens.
 
-## 2. Supabase-project (eenmalig)
-Maak een project aan via https://supabase.com/dashboard. Kies een EU-regio als je gegevens in de EU wilt opslaan. Gratis beginnen is mogelijk binnen de actuele limieten; gratis projecten kunnen pauzeren en de dienst is niet gegarandeerd kosteloos of altijd beschikbaar. Gebruik een eigen account en project, geen gedeelde database. Bewaar het databasewachtwoord veilig.
+## 2. Bestaand Supabase-project uitbreiden
+Gebruik hetzelfde project als V0.5. Er is geen nieuw project nodig.
 
-- Open SQL Editor. Voer de volledige inhoud van `backend/supabase/migrations/20261210000000_rep_cloud.sql` uit. Dit maakt twee tabellen, RLS en RPC's aan. Er zijn geen publieke leesrechten; ingelogde gebruikers benaderen uitsluitend hun eigen data via de RPC's. Alleen de service role mag de pushwachtrij claimen.
-- Authentication > URL Configuration: zet Site URL op de exacte HTTPS-URL van REP. (inclusief repositorypad). Laat e-mail/wachtwoord-authenticatie en e-mailbevestiging aan. Stel indien nodig SMTP in; de standaard e-maildienst kan beperkingen hebben. Voor een kleine privétest kun je ook via Authentication > Users een testaccount maken en publieke registratie uitschakelen. Gebruik een uniek sterk wachtwoord. V0.5 heeft nog geen eigen wachtwoordherstelpagina of accountverwijderingsflow; beheer dat zo nodig via de projectbeheerder. Geen wachtwoorden in de appconfiguratie.
-- Haal in de projectinstellingen / Connect de Project URL en de **publishable key** (of legacy **anon** key) op. De service-role/secret key hoort NOOIT in de frontend.
+1. Open https://supabase.com/dashboard en kies je REP.-project.
+2. Open **SQL Editor > New query**.
+3. Open `backend/supabase/migrations/20261214000000_rep_friends.sql` met een teksteditor.
+4. Kopieer de volledige inhoud en plak deze in de SQL Editor. Klik **Run**.
+5. Een succesvolle uitvoering geeft normaal een melding dat er geen rijen zijn teruggegeven. De migratie is in een transactie geplaatst; bij een SQL-fout hoort de transactie te worden teruggedraaid. Stop bij een fout en bewaar de foutmelding.
+6. Controleer in Table Editor dat `rep_profiles`, `rep_friends`, `rep_challenges`, `rep_members` en `rep_respect` naast de bestaande `rep_snapshots` en `rep_push_devices` staan.
 
-## 3. Synchronisatie inschakelen
-Open `cloud-config.mjs` in een teksteditor en vul alleen de openbare gegevens in:
+De nieuwe migratie is aanvullend. Voer de oude V0.5-migratie niet opnieuw uit. Bestaande snapshots worden niet verwijderd of gemigreerd. RLS is voor alle nieuwe tabellen ingeschakeld; directe toegang voor anon/authenticated is ingetrokken. Een beveiligde RPC beperkt gegevens tot het eigen profiel, vriendschappen en geaccepteerde challenge-deelnemers. De SQL is nog niet op een echte PostgreSQL/Supabase-server gevalideerd. Test eerst met twee privéaccounts.
 
-```js
-export const cloudConfig={
-  url:'https://JOUW-PROJECT.supabase.co',
-  key:'sb_publishable_JOUW_OPENBARE_SLEUTEL',
-  vapidPublicKey:''
-};
-```
+## 3. Frontend updaten in GitHub
+Pak `REP-v1.0.zip` uit. Open de map `rep-v1.0` en upload de bestanden **uit** die map naar de root van dezelfde GitHub Pages-repository:
 
-Upload dit bestand opnieuw naar dezelfde GitHub Pages locatie. Sluit REP. en open online opnieuw. Ga naar Instellingen > Online synchronisatie. Maak een account aan, bevestig je e-mailadres en log in. Tik op Synchronisatie starten. Bij een leeg cloudaccount wordt je bestaande lokale historie geüpload. Bij verschillende bestaande versies krijg je eerst een keuze, inclusief download van beide versies. Er is geen automatische samenvoeging. Kies zorgvuldig; de gekozen versie vervangt de andere. Maak bij voorkeur op beide apparaten een back-up.
+- index.html, style.css, app.mjs, counter.mjs, progress.mjs, ui.mjs
+- cloud.mjs, cloud-core.mjs, cloud-config.mjs, social.mjs
+- sw.js, manifest.webmanifest, icon-192.png, icon-512.png, LICENSE-DOWNFACE.txt
 
-Synchronisatie omvat workouts, programma, doelen, adaptieve instelling, naam, motivatiezin, accentkleur, thema, coachkaart, standaard sets/reps/rust, taal en geluidsvoorkeuren. Camera, kalibratie, detectiegevoeligheid, apparaatinstellingen, reminderplanning en inlogtokens blijven buiten de snapshot. Camerabeelden worden nooit naar Supabase gestuurd. De snapshot is maximaal 1 MB aan serverzijde; bij overschrijding blijft lokaal gebruik mogelijk. Dit is synchronisatie van de actuele versie, geen versiehistorie. Bewaar periodiek een JSON-back-up.
+Backend, tests en handleidingen hoeven niet op GitHub Pages te worden gehost. De bestaande, eerder aangeleverde publieke Project URL en publishable key zijn al opgenomen in cloud-config.mjs. Als je de projectconfiguratie tussentijds hebt gewijzigd, behoud dan je juiste huidige configuratie. Geen service-role key, secret key of databasewachtwoord uploaden. De VAPID-sleutel is leeg; pushmeldingen zijn bewust buiten scope.
 
-De app slaat eerst lokaal op. Bij wijzigingen, terugkeer naar de app, netwerkherstel en ongeveer elke minuut zolang de app zichtbaar is, probeert hij te synchroniseren op veilige schermen. Tijdens workouts en het bewerken van een workout wordt geen remote versie toegepast. Bij offline gebruik blijven wijzigingen lokaal; synchronisatie gebeurt bij opnieuw openen/verbinden. Een gesloten app synchroniseert niet op de achtergrond. Als twee apparaten tegelijk wijzigen, stopt de sync totdat je kiest. Bij uitloggen worden lokale workouts niet gewist; de pushplanning van dit apparaat wordt uitgeschakeld. Uitloggen vereist internet. Gebruik geen gedeeld apparaat voor verschillende accounts zonder eerst lokale gegevens te exporteren en te beheren.
+Commit de wijzigingen. Controleer in GitHub Actions dat Pages klaar is met publiceren. Sluit REP. volledig af en open opnieuw. Controleer **LAB / 1.0**. De serviceworker-cacheversie is vernieuwd. De manifestidentiteit en de lokale opslagsleutel blijven hetzelfde. Verwijder de app niet.
 
-## 4. Echte pushmeldingen activeren (extra eenmalige serverstappen)
-De webapp kan zonder server geen betrouwbare dagelijkse meldingen plannen wanneer hij gesloten is. De meegeleverde Supabase Edge Function stuurt Web Push via de standaard browserpushdiensten. iPhone/iPad: iOS/iPadOS 16.4 of hoger, geïnstalleerd op beginscherm, HTTPS, internet en toestemming vereist. Ook Focus/energiebesparing en de pushdienst kunnen bezorging beïnvloeden.
+## 4. Eerste profiel
+Open Friends. Log zo nodig in via Instellingen met je bestaande account en activeer synchronisatie. Kies een unieke gebruikersnaam van 3–24 tekens (kleine letters, cijfers en underscore) en een profielnaam. Voeg optioneel een profielfoto toe. Kies bewust of je statistieken met geaccepteerde vrienden en challenge-deelnemers deelt. Standaard staan gedeelde statistieken uit. De foto is zichtbaar voor geaccepteerde vrienden; het profiel is via de exacte gebruikersnaam te vinden. Gebruik geen persoonlijke informatie in de gebruikersnaam als je dat niet wilt.
 
-### 4a. Sleutels maken
-Gebruik op Windows PowerShell of een andere terminal Node.js (LTS). Voer uit:
+## 5. Tweede testaccount (of een vriend)
+Als publieke registratie in Supabase uitstaat, laat dit voorlopig zo. Ga in Supabase naar Authentication > Users > Add user en maak een nieuw testaccount aan, met Auto Confirm indien beschikbaar. Gebruik een eigen e-mailadres en uniek wachtwoord voor iedere persoon; deel geen inloggegevens. Voor een echte vriend kun je later de registratie met e-mailbevestiging zorgvuldig configureren.
 
-```sh
-npx web-push generate-vapid-keys --json
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
+Gebruik voor de test een apart browserprofiel, privévenster of ander apparaat, niet hetzelfde REP.-profiel waarin jouw persoonlijke workouts lokaal opgeslagen zijn. Uitloggen verwijdert lokale workouts niet. Zo voorkom je dat je ze per ongeluk aan een ander account koppelt. Maak in het tweede account een eigen REP.-profiel, schakel synchronisatie in en registreer een paar echte testworkouts. Zet statistieken delen aan als je aan de competitie wilt deelnemen.
 
-Bewaar de VAPID publicKey, privateKey en de tweede uitvoer (cron-secret) veilig. Zet alleen de publicKey in `cloud-config.mjs` als `vapidPublicKey` en upload dat bestand opnieuw. De privateKey en cron-secret blijven op de server. Gebruik voor VAPID subject een echt contactadres in de vorm `mailto:naam@voorbeeld.nl`. Wijzig de VAPID-sleutels niet zomaar; bestaande abonnementen moeten dan opnieuw worden aangemaakt.
+## 6. Sociale functies testen
+1. Stuur vanuit Friends een verzoek via de gebruikersnaam of kopieer een uitnodigingslink. Een link opent de website en vult de gebruikersnaam in; de ontvanger moet een account hebben en zelf het verzoek versturen.
+2. Accepteer in het andere account. Vernieuw Friends op beide apparaten.
+3. Controleer Vandaag, Week, Maand, All-time, Streak en Beste set. De gegevens zijn afkomstig uit de laatst gesynchroniseerde snapshots, dus gebruik indien nodig Nu synchroniseren en Vernieuwen.
+4. Open het vriendenprofiel: totaal, huidige streak, beste set en afgeleide mijlpaalbadges. De persoonlijke, volledige badgecollectie blijft in Stats.
+5. Geef Respect aan een dagactiviteit van je vriend. Controleer na vernieuwen de teller ontvangen Respect in het andere account.
+6. Maak een challenge (maximaal negen vrienden plus jijzelf), kies type, duur, optioneel doel en of handmatige/aangepaste workouts meetellen. Accepteer vanuit het andere account. Train, synchroniseer en vernieuw beide schermen.
+7. Test privacy door statistieken delen bij een vriend uit te schakelen. De ander mag de gedeelde scores en feed van dat profiel daarna niet meer zien. Test ook verzoek weigeren/verwijderen en challenge verlaten.
+8. Controleer lokaal trainen zonder internet en maak opnieuw verbinding. Een nieuw, leeg lokaal profiel hoort bij eerste synchronisatie de gevulde cloudversie op te halen. Bij twee onafhankelijke toevoegingen sinds een gemeenschappelijke back-up kan REP. veilig samenvoegen, mits iedere workout een unieke geldige tijdstempel heeft. Bij edits, verwijderingen, ontbrekende identificatie of tegenstrijdige instellingen blijft de expliciete conflictkeuze bestaan. Maak bij twijfel eerst beide back-ups.
 
-### 4b. Edge Function publiceren
-Installeer of gebruik de Supabase CLI via npx. Open een terminal in de uitgepakte map `backend` (daar staat `supabase/config.toml`).
+## 7. Competitieregels en grenzen
+- Nederlandse tijd (Europe/Amsterdam) bepaalt dag-, week- en maandgrenzen; week start maandag.
+- Een challenge begint op de huidige kalenderdag, inclusief eerder op die dag geregistreerde workouts. De einddatum is inclusief.
+- Meeste push-ups: totaal binnen de periode. Gezamenlijk: som. Race: eerste geregistreerde tijdstempel waarop doel werd bereikt. Dagelijks: aantal dagen met het ingestelde minimum. Streak: langste aaneengesloten reeks binnen de periode.
+- Met handmatige invoer uit tellen uitsluitend camera/aanraking mee en worden vanaf 1.0 gemarkeerde edits uitgesloten. Oudere edits zonder markering kunnen niet altijd worden herkend. Demo telt nooit mee. Registraties en tijdstempels zijn niet onafhankelijk geverifieerd.
+- Challenge-uitkomsten worden berekend uit de huidige gesynchroniseerde geschiedenis; ze worden nog niet permanent bevroren. Latere edits, synchronisatie, vertrek of gewijzigde privacy kunnen de uitkomst veranderen. Een deelnemer die scores privé maakt verschijnt zonder score. Verwijderde vrienden kunnen nog in eerder geaccepteerde challenges zitten totdat ze die verlaten.
+- Feed: dagtotalen, afgeleide mijlpalen, record- en streakmomenten van de laatste zeven dagen. Respect is een eenvoudige waardering per vriend per dag, geen notificatie of chat.
+- Geen pushconfiguratie, publieke accountdirectory, uitgebreide moderatie, accountverwijderingsflow of wachtwoordherstelpagina. Verwijderen van sociaal profiel is wel mogelijk; het verwijdert niet je account en private trainingen.
+- Gratis hosting blijft afhankelijk van actuele limieten en beschikbaarheid. Sociale functies vereisen internet en Supabase; lokaal trainen blijft onafhankelijk.
 
-```sh
-npx supabase login
-npx supabase link --project-ref JOUW_PROJECT_REF
-npx supabase functions deploy rep-reminders --no-verify-jwt
-```
+## 8. Teststatus en terug naar V0.5
+31 geautomatiseerde JavaScript-tests zijn geslaagd, plus vier browser-DOM-simulaties voor de bestaande UI, cloud, camera en Friends. De testomgeving blokkeerde een volledige localhost-navigatie; daarom zijn de browsercontroles met geïnjecteerde HTML/JS en gesimuleerde Supabase-respons uitgevoerd. SQL is niet live uitgevoerd, echte iPhone-camera, serviceworker-update, live RLS, cloud- en multiplayergedrag van 1.0 moeten in de praktijk nog worden getest.
 
-Voeg in het Supabase Dashboard bij Edge Functions > Secrets deze vier servervariabelen toe (geen quotes rond de waarden):
-
-- `REP_VAPID_PUBLIC`: publicKey
-- `REP_VAPID_PRIVATE`: privateKey
-- `REP_VAPID_SUBJECT`: mailto: met jouw contactadres
-- `REP_CRON_SECRET`: de willekeurige hexwaarde
-
-`SUPABASE_URL` en `SUPABASE_SERVICE_ROLE_KEY` worden normaal door de Supabase Edge runtime verstrekt. Controleer dat ze beschikbaar zijn. Zet ze nooit in GitHub of in cloud-config.mjs. De functie accepteert uitsluitend POST met het geheime `x-rep-cron-secret` header; JWT-verificatie is daarom bewust uitgeschakeld voor deze cronfunctie. De functie is niet bedoeld voor rechtstreekse aanroepen vanuit de app.
-
-### 4c. Dagelijkse planning aanzetten
-Maak in Supabase Vault twee secrets aan (via Vault in het dashboard of SQL Editor): `rep_project_url` met de Project URL zonder afsluitende slash, en `rep_cron_secret` met exact dezelfde geheime hexwaarde als bij de Edge Function. Als je SQL gebruikt, voer de volgende opdrachten alleen in de private SQL Editor uit en vervang de placeholders; sla de ingevulde versie niet op in GitHub:
-
-```sql
-select vault.create_secret('https://JOUW-PROJECT.supabase.co','rep_project_url');
-select vault.create_secret('JOUW_GEHEIME_HEXWAARDE','rep_cron_secret');
-```
-
-Schakel de extensies pg_cron en pg_net in als dat nog niet gebeurd is (Database > Extensions). Voer daarna `backend/cron.sql` uit in SQL Editor. Dit plant één controle per minuut in UTC; de database rekent het gekozen tijdstip om naar de lokale tijdzone van elk apparaat, inclusief zomer-/wintertijd. De scheduler claimt maximaal 100 meldingen per run, met een venster van tien minuten en maximaal één dagelijkse poging per apparaat. Een testmelding is apart aan te vragen, maximaal eenmaal per minuut. Een mislukte dagelijkse poging wordt niet automatisch opnieuw verstuurd; een volgende dag kan opnieuw worden geprobeerd. Bij een verlopen pushabonnement (404/410) wordt de serverregistratie verwijderd. Een niet-bestaand lokaal tijdstip bij overgang naar zomertijd kan worden overgeslagen. De app toont acceptatie door de pushdienst, niet bewezen bezorging op de telefoon.
-
-## 5. Op de iPhone testen
-1. Open de geïnstalleerde REP.-app, log in en ga naar Instellingen > Dagelijkse pushherinnering.
-2. Kies een tijd en tik op Meldingen inschakelen / tijd opslaan. Geef toestemming. Als iOS na de toestemming nog geen abonnement aanmaakt, tik opnieuw op dezelfde knop. Controleer ook Instellingen > Meldingen > REP. (indien zichtbaar).
-3. Tik op Stuur testmelding. Sluit de app. Binnen ongeveer één minuut zou de cron de test moeten verwerken. Controleer of de melding echt verschijnt en of tikken REP. opent. Kijk bij Controleer status en in de Edge Function-logs als dit niet lukt.
-4. Stel een tijd enkele minuten in de toekomst in, sluit REP. en test een echte geplande melding. Verwijder eventueel de oude agenda-reminder om dubbele meldingen te voorkomen. Bij reizen naar een andere tijdzone: sla de pushplanning opnieuw op.
-5. Open REP. op een tweede apparaat met dezelfde URL en hetzelfde account. Start sync en kies indien nodig de cloudversie (na lokale back-up). Voeg een workout toe op apparaat A, controleer B. Herhaal met offline wijzigingen en een bewust conflict. Controleer ook dat camera, kalibratie, bestaande geschiedenis en swipebediening nog werken.
-
-## 6. Beheer en kosten
-- De cloud is optioneel. Je kunt sync pauzeren en push afzonderlijk uitschakelen. Cloudgegevens verwijderen wist de snapshot en alle pushregistraties van het account, niet de lokale data of het account zelf. Pauzeer sync ook op andere apparaten als je de cloud definitief leeg wilt houden. Een reeds verstuurde push kan nog aankomen.
-- Beperk publieke registratie als REP. alleen voor jezelf/vrienden is. De frontend is publiek op GitHub Pages; RLS/RPC's beschermen de data. De browser bewaart de sessie lokaal; deel je apparaat niet met onbevoegden. Er is geen end-to-end-encryptie van de cloudgegevens. Supabase beheert de database; transport via HTTPS.
-- Controleer de actuele Supabase-limieten en het aantal Edge Function-aanroepen (cron per minuut is ongeveer 43.200–44.640 runs per maand). Gratis projecten kunnen pauzeren; daardoor kunnen meldingen worden gemist. Voor een publieke lancering zijn extra abuse-limieten, accountbeheer, privacybeleid en beveiligingstests nodig.
-- Stop de cron via `select cron.unschedule(jobid) from cron.job where jobname='rep-reminders-every-minute';` als je push niet meer wilt gebruiken.
-
-## Teststatus van deze release
-29 Node-tests geslaagd, plus browserfixtures voor bestaande UI, gesimuleerde camera en gesimuleerde cloud-API/pushregistratie. Geen live Supabase-project, SQL-uitvoering, Edge Function-deploy of echte Web Push/iPhone-bezorging getest in de ontwikkelomgeving. De backend moet nog door de eigenaar worden geconfigureerd en de bovenstaande acceptatietest moet slagen. Geen claims over gegarandeerde notificatiebezorging of beschikbaarheid.
+Bij een probleem kun je de vorige V0.5-frontend terugplaatsen met de oorspronkelijke werkende cloud-config.mjs. Maak eerst een back-up. De nieuwe database-tabellen zijn aanvullend; verwijder de bestaande snapshots niet. Gebruik geen reset of delete-opdrachten als rollback.

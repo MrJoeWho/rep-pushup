@@ -3,7 +3,8 @@ import re,json
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text();html=re.sub(r'<link[^>]*>','',html);html=re.sub(r'<script[^>]*>.*?</script>','',html);html=html.replace('</head>','<style>'+(root/'style.css').read_text()+'</style></head>')
-js='\n'.join(re.sub(r'^import .*?;\s*','',re.sub(r'\bexport (?=(?:const|function|class)\b)','',(root/f).read_text()),flags=re.M) for f in ['ui.mjs','progress.mjs','counter.mjs','cloud-config.mjs','cloud-core.mjs','cloud.mjs','app.mjs'])
+js='\n'.join(re.sub(r'^import .*?;\s*','',re.sub(r'\bexport (?=(?:const|function|class)\b)','',(root/f).read_text()),flags=re.M) for f in ['ui.mjs','progress.mjs','counter.mjs','cloud-core.mjs','cloud.mjs','social.mjs','app.mjs'])
+js=js.replace("(await import('./cloud-config.mjs')).cloudConfig||cloudConfig","{url:'',key:'',vapidPublicKey:''}")
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':430,'height':932},is_mobile=True,has_touch=True);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))

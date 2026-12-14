@@ -1,3 +1,18 @@
+# Changelog
+
+## 1.0.0 — 2026-12-14
+- Friends-tab met vijfde uniform SVG-icoon en bestaande swipebediening.
+- Profielen, optionele foto, unieke handle, uitnodigingslink, verzoeken en acceptatie/weigering/verwijdering.
+- Opt-in gedeelde totalen, streaks, beste sets en afgeleide mijlpaalbadges.
+- Zes klassementen, vijf challengevormen, maximaal tien deelnemers per challenge, voortgang, datumgrenzen en afgeleide resultaten.
+- Zevendaagse feed met dagactiviteit, afgeleide mijlpalen en Respect.
+- Aanvullende Supabase-migratie met RLS en beperkt toegankelijke RPC; live migratie en rechten nog niet getest.
+- Lege nieuwe lokale opslag kan direct cloudhistorie ophalen; onafhankelijke toevoegingen sinds gedeelde basis veilig combineren wanneer tijdstempels uniek zijn. Bij edits/verwijderingen/conflicterende instellingen blijft expliciete keuze.
+- Asynchrone cloudconfiguratie, lokale app blijft bruikbaar bij fout; laatst gesynchroniseerd tijdstip bijgehouden.
+- Opslag, camera-algoritme, PWA-identiteit behouden; cacheversie verhoogd. VAPID blijft leeg, pushinstelling verborgen.
+- 31 geautomatiseerde tests en vier DOM-simulaties geslaagd. Live Supabase, iPhone, serviceworker-deploy en meergebruikersprivacy moeten nog worden gevalideerd.
+- Beperkingen: Nederlandse tijdzone voor sociale scores, challenge-uitslagen niet bevroren, geen verificatie van echte push-ups, oudere edits niet altijd herkenbaar, gedeelde badges beperkt tot afgeleide mijlpalen.
+
 # V0.5 – Cloud & reminders
 - Optionele Supabase e-mailauthenticatie en offline-first snapshots met revisiecontrole.
 - Automatische synchronisatie bij lokale wijzigingen, reconnect en zichtbare app; expliciete conflictafhandeling en export van beide versies.

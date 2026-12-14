@@ -1,5 +1,6 @@
 // Original, dependency-free outline icons. All share a 24 x 24 viewBox.
 const paths={
+ friends:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>',
  home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
  training:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
  statistics:'<path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/>',
